@@ -1,0 +1,5 @@
+{
+  "name": "Campus Explorer",
+  "description": "Your ultimate guide to food, nightlife, and accommodation around campus. Discover, review, and save with exclusive student deals.",
+  "requestFramePermissions": ["geolocation"]
+}

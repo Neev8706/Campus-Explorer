@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "Place": {
+      "title": "Place",
+      "description": "A campus spot like a restaurant, bar, or hostel",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["food", "nightlife", "hostel"] },
+        "description": { "type": "string" },
+        "rating": { "type": "number" },
+        "priceRange": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "website": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "amenities": { "type": "array", "items": { "type": "string" } },
+        "dietaryOptions": { "type": "array", "items": { "type": "string" } },
+        "menu": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "price": { "type": "number" },
+              "description": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["name", "category"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "A user review for a place",
+      "type": "object",
+      "properties": {
+        "placeId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["placeId", "userId", "rating"]
+    },
+    "Deal": {
+      "title": "Deal",
+      "description": "An exclusive student deal",
+      "type": "object",
+      "properties": {
+        "placeId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "code": { "type": "string" },
+        "category": { "type": "string" }
+      },
+      "required": ["placeId", "title", "code"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Application user profile",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "favorites": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/places/{placeId}": {
+      "schema": "Place",
+      "description": "Collection of campus spots"
+    },
+    "/places/{placeId}/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Reviews for a specific place"
+    },
+    "/deals/{dealId}": {
+      "schema": "Deal",
+      "description": "Available student deals"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile data"
+    }
+  }
+}
